@@ -8,48 +8,61 @@
 <body>
     <div class="card">
         <h2>Аккаунт</h2>
-        <form id="authForm">
-            <div class="field">
-                <label for="loginInput">Логин</label>
-                <input 
-                    type="text" 
-                    id="loginInput" 
-                    placeholder="введите логин" 
-                    autocomplete="username"
-                />
-            </div>    
-            <div class="field">
-                <label for="passwordInput">Пароль</label>
-                <input 
-                    type="password" 
-                    id="passwordInput" 
-                    placeholder="пароль" 
-                    autocomplete="current-password"
-                />
-                <div class="password-hint">
-                    минимум 8 символов, заглавная буква, строчная буква, цифра, специальный символ (!@#$%^&*).
-                    Можно использовать русские буквы и пробелы.
+        
+        <!-- Блок, который виден, если пользователь НЕ авторизован -->
+        <div id="authBlock">
+            <form id="authForm">
+                <div class="field">
+                    <label for="loginInput">Логин</label>
+                    <input 
+                        type="text" 
+                        id="loginInput" 
+                        placeholder="введите логин" 
+                        autocomplete="username"
+                    />
+                </div>    
+                <div class="field">
+                    <label for="passwordInput">Пароль</label>
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        placeholder="пароль" 
+                        autocomplete="current-password"
+                    />
+                    <div class="password-hint">
+                        минимум 8 символов, заглавная буква, строчная буква, цифра, специальный символ (!@#$%^&*).
+                        Можно использовать русские буквы и пробелы.
+                    </div>
+                </div>  
+                <div class="field" id="confirmPasswordField" style="display: none;">
+                    <label for="confirmPasswordInput">Повторите пароль</label>
+                    <input 
+                        type="password" 
+                        id="confirmPasswordInput" 
+                        placeholder="повторите пароль" 
+                        autocomplete="new-password"
+                    />
                 </div>
-            </div>  
-            <div class="field" id="confirmPasswordField" style="display: none;">
-                <label for="confirmPasswordInput">Повторите пароль</label>
-                <input 
-                    type="password" 
-                    id="confirmPasswordInput" 
-                    placeholder="повторите пароль" 
-                    autocomplete="new-password"
-                />
-            </div>
-            <div class="actions">
-                <button type="button" class="btn btn-secondary" id="registerBtn">
-                    Зарегистрироваться
-                </button>
-                <button type="button" class="btn btn-primary" id="loginBtn">
-                    Войти
-                </button>
-            </div>
-            <div id="statusMessage" class="status-msg"></div>
-        </form>
+                <div class="actions">
+                    <button type="button" class="btn btn-secondary" id="registerBtn">
+                        Зарегистрироваться
+                    </button>
+                    <button type="button" class="btn btn-primary" id="loginBtn">
+                        Войти
+                    </button>
+                </div>
+                <div id="statusMessage" class="status-msg"></div>
+            </form>
+        </div>
+
+        <!-- Блок, который виден, если пользователь АВТОРИЗОВАН -->
+        <div id="profileBlock" style="display: none; text-align: center;">
+            <h3 style="color: #2e7d32; margin-bottom: 20px;">Вы вошли как: <span id="userLoginDisplay"></span></h3>
+            <button type="button" class="btn btn-secondary" id="logoutBtn" style="width: 100%;">
+                Выйти
+            </button>
+        </div>
+
     </div>
     <script src="script.js"></script>
 </body>

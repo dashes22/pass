@@ -13,12 +13,14 @@ function authenticateToken(req, res, next) {
         if (err) return res.status(401).json({ success: false, message: 'Неверный или истекший токен' });
 
         // Проверяем версию токена в сессии
+        // Важно: берем последнюю сессию пользователя. 
+        // (В идеале нужно привязывать токен к конкретному session_id, но для учебного проекта сойдет)
         db.get(`SELECT access_version FROM sessions WHERE user_id = ? ORDER BY id DESC LIMIT 1`, [decoded.userId], (err, session) => {
             if (err || !session) return res.status(401).json({ success: false, message: 'Сессия не найдена' });
             
-            // Если версия не совпадает, значит токен устарел (произошла ротация)
-            if (session.access_version !== decoded.version) {
-                return res.status(401).json({ success: false, message: 'Токен устарел' });
+            // Сравниваем версии (приводим к числу на всякий случай)
+            if (Number(session.access_version) !== Number(decoded.version)) {
+                return res.status(401).json({ success: false, message: 'Токен устарел, обновите сессию' });
             }
 
             req.user = decoded;
